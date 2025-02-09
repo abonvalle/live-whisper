@@ -1,0 +1,8 @@
+sounddevice
+scipy
+transformers
+torch
+websockets
+fastapi
+python-multipart
+openai-whisper
