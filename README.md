@@ -70,7 +70,7 @@ HTML/CSS/JS — no build step — and the server is FastAPI.
 ## Setup
 
 ```sh
-git clone <this repo> && cd PoC-OpenAI-Whisper
+git clone <this repo> && cd live-whisper
 
 # uv is the fastest way to get a 3.13 interpreter with wheels
 uv venv --python 3.13
