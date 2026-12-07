@@ -1,0 +1,9 @@
+.venv/
+.poc_openai_whisper_env/
+__pycache__/
+*.pyc
+output.wav
+.pytest_cache/
+models/
+
+.DS_Store

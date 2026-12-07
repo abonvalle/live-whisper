@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Live transcription</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="head">
+        <div class="brand">
+          <h1>Live transcription</h1>
+          <p class="sub">Whisper streaming · MLX · 16 kHz PCM over WebSocket</p>
+        </div>
+        <div class="head-right">
+          <div id="status" class="status" data-state="idle">
+            <span class="dot"></span><span id="statusText">Idle</span>
+          </div>
+          <div class="meter" aria-hidden="true"><div id="meterFill"></div></div>
+        </div>
+      </header>
+
+      <section class="controls">
+        <button id="recordButton" class="primary">Start</button>
+        <button id="stopButton" class="ghost" hidden>Stop</button>
+        <div class="spacer"></div>
+        <label class="field">
+          <span>Language</span>
+          <select id="languageSelect">
+            <option value="auto">Auto-detect</option>
+            <option value="fr">French</option>
+            <option value="en">English</option>
+            <option value="es">Spanish</option>
+            <option value="de">German</option>
+            <option value="it">Italian</option>
+            <option value="pt">Portuguese</option>
+            <option value="nl">Dutch</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Microphone</span>
+          <select id="deviceSelect"><option value="">Default</option></select>
+        </label>
+        <button id="settingsToggle" class="ghost small" aria-expanded="false">Options</button>
+      </section>
+
+      <section id="settings" class="settings" hidden>
+        <label class="field wide">
+          <span>Vocabulary (comma separated)</span>
+          <input id="keytermsInput" placeholder="Kubernetes, Gemma, Ada…" />
+        </label>
+        <label class="check"><input id="echoCancel" type="checkbox" /> Echo cancellation</label>
+        <label class="check"><input id="noiseSuppress" type="checkbox" /> Noise suppression</label>
+        <label class="check"><input id="autoGain" type="checkbox" /> Auto gain</label>
+        <p class="hint">
+          Echo cancellation and noise suppression are off by default: they help for
+          calls, but they thin out the audio and cost accuracy on dictation.
+        </p>
+      </section>
+
+      <section class="panel">
+        <div id="transcript" class="transcript" aria-live="polite" aria-atomic="false">
+          <p class="empty" id="emptyState">
+            Press <kbd>Start</kbd> and speak — or hold <kbd>⌘/Ctrl</kbd> +
+            <kbd>⇧</kbd> + <kbd>Space</kbd>.
+          </p>
+        </div>
+        <div id="jumpLive" class="jump" hidden>Jump to live ↓</div>
+      </section>
+
+      <footer class="foot">
+        <button id="copyButton" class="ghost small">Copy</button>
+        <button id="txtButton" class="ghost small">.txt</button>
+        <button id="srtButton" class="ghost small">.srt</button>
+        <button id="clearButton" class="ghost small">Clear</button>
+        <div class="spacer"></div>
+        <div id="metrics" class="metrics"></div>
+        <button id="debugToggle" class="ghost small" aria-expanded="false">Debug</button>
+      </footer>
+
+      <section id="debug" class="debug" hidden>
+        <div class="debug-grid">
+          <div><span>Engine</span><b id="dbgEngine">—</b></div>
+          <div><span>Model</span><b id="dbgModel">—</b></div>
+          <div><span>Language</span><b id="dbgLang">—</b></div>
+          <div><span>RTF</span><b id="dbgRtf">—</b></div>
+          <div><span>Decode</span><b id="dbgDecode">—</b></div>
+          <div><span>Partials</span><b id="dbgPartials">—</b></div>
+          <div><span>Revisions</span><b id="dbgRevisions">—</b></div>
+          <div><span>Buffer</span><b id="dbgBuffer">—</b></div>
+        </div>
+        <pre id="debugLog" class="debug-log"></pre>
+      </section>
+    </main>
+    <div id="toast" class="toast" hidden></div>
+    <script src="/transcript.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
